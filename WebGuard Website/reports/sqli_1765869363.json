@@ -1,0 +1,20 @@
+{
+  "scan_id": "sqli_1765869363",
+  "target_url": "http://testphp/vulnweb.com/",
+  "timestamp": 1765869363.519452,
+  "vulnerabilities": [],
+  "scan_type": "SQL Injection",
+  "summary": {
+    "total_pages_scanned": 0,
+    "vulnerable_parameters": 0,
+    "payloads_tested": 22,
+    "requests_made": 0,
+    "scan_duration": 0.0,
+    "detection_methods": [
+      "Error-based detection",
+      "Time-based detection",
+      "Differential analysis",
+      "Boolean-based blind"
+    ]
+  }
+}

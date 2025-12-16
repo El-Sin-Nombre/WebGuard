@@ -1,0 +1,1648 @@
+{% extends 'navbar.html' %} {% block title %} Attack Info {% endblock %} {%
+block content %}
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #f59e0b;
+    --dark: #1e293b;
+    --light: #f8fafc;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+    --primary-light: rgba(37, 99, 235, 0.1);
+  }
+
+  .attack-container {
+    display: flex;
+    margin-top: 2rem;
+    gap: 1.5rem;
+  }
+
+  .sidebar {
+    width: 280px;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+  }
+
+  .sidebar-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--secondary);
+  }
+
+  .sidebar-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .sidebar-item {
+    margin-bottom: 0.5rem;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar-link::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(37, 99, 235, 0.1),
+      transparent
+    );
+    transition: all 0.6s ease;
+  }
+
+  .sidebar-link:hover {
+    color: var(--primary);
+    background-color: rgba(37, 99, 235, 0.05);
+  }
+
+  .sidebar-link:hover::before {
+    left: 100%;
+  }
+
+  .sidebar-link.active {
+    color: white;
+    background-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  }
+
+  .sidebar-link i {
+    margin-right: 10px;
+    font-size: 1.1rem;
+  }
+
+  .content {
+    flex: 1;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  }
+
+  .content-section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .content-section.active {
+    display: block;
+  }
+
+  .attack-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .attack-title::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background-color: var(--secondary);
+    border-radius: 2px;
+  }
+
+  .attack-description {
+    color: #1e293b;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+
+  .attack-example {
+    background-color: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.5rem 0;
+  }
+
+  .attack-example-title {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .attack-example-code,
+  pre {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 1rem;
+    border-radius: 6px;
+    font-family: "Courier New", monospace;
+    overflow-x: auto;
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    tab-size: 4;
+  }
+
+  code {
+    font-family: "Courier New", monospace;
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--secondary);
+  }
+
+  .attack-image {
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+
+  .attack-image img {
+    max-width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .image-caption {
+    font-size: 0.9rem;
+    color: #64748b;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+
+  .type-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid var(--primary);
+  }
+
+  .type-card h4 {
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .scan-process {
+    margin: 1.5rem 0;
+  }
+
+  .process-step {
+    display: flex;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+  }
+
+  .step-number {
+    background: var(--primary);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: bold;
+  }
+
+  .step-content {
+    flex: 1;
+  }
+
+  .step-content h5 {
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .impact-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .impact-card i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .impact-card.danger i {
+    color: var(--danger);
+  }
+
+  .impact-card.warning i {
+    color: var(--warning);
+  }
+
+  .impact-card h5 {
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .prevention-list {
+    margin: 1.5rem 0;
+  }
+
+  .prevention-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .prevention-icon {
+    background: var(--primary-light);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--primary);
+    font-size: 1.2rem;
+  }
+
+  .prevention-content {
+    flex: 1;
+  }
+
+  .prevention-content h5 {
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .resource-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+
+  .resource-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding: 0.5rem;
+    border-radius: 4px;
+  }
+
+  .resource-link:hover {
+    background: rgba(37, 99, 235, 0.1);
+    transform: translateX(5px);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 992px) {
+    .attack-container {
+      flex-direction: column;
+    }
+
+    .sidebar {
+      width: 100%;
+      position: static;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="attack-container">
+    <aside class="sidebar">
+      <h3 class="sidebar-title">Attack Types</h3>
+      <ul class="sidebar-list">
+        <li class="sidebar-item">
+          <a href="#" class="sidebar-link active" onclick="showContent('sql')">
+            <i class="fas fa-database"></i> SQL Injection
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="#" class="sidebar-link" onclick="showContent('csrf')">
+            <i class="fas fa-exchange-alt"></i> CSRF
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="#" class="sidebar-link" onclick="showContent('ssrf')">
+            <i class="fas fa-server"></i> SSRF
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="#" class="sidebar-link" onclick="showContent('xss')">
+            <i class="fas fa-code"></i> XSS
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a
+            href="#"
+            class="sidebar-link"
+            onclick="showContent('directory-traversal')"
+          >
+            <i class="fas fa-folder-open"></i> Directory Traversal
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="content">
+      <div id="sql" class="content-section active">
+        <h2 class="attack-title">SQL Injection</h2>
+
+        <div class="attack-description">
+          <h3 class="section-subtitle">What is SQL Injection?</h3>
+          <p>
+            SQL Injection (SQLi) is a web security vulnerability that allows
+            attackers to interfere with the queries that an application makes to
+            its database. It allows attackers to view data that they are not
+            normally able to retrieve, modify or delete data, and sometimes
+            execute administrative operations on the database.
+          </p>
+        </div>
+
+        <div class="attack-types">
+          <h3 class="section-subtitle">Types of SQL Injection</h3>
+          <p>
+            Our scanner detects several types of SQL injection vulnerabilities:
+          </p>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-exclamation-triangle text-danger"></i>
+              Error-based SQLi
+            </h4>
+            <p>
+              The application reveals database errors that contain sensitive
+              information. Our scanner tests with payloads like: ' OR 1=1-- and
+              checks for database error messages in responses.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4><i class="fas fa-clock text-warning"></i> Time-based SQLi</h4>
+            <p>
+              The scanner sends payloads like ' OR SLEEP(5)-- and measures
+              response times to detect blind vulnerabilities where the
+              application doesn't show errors but is still vulnerable.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-exchange-alt text-info"></i> Union-based SQLi
+            </h4>
+            <p>
+              Tests with ' UNION SELECT NULL-- payloads to determine if UNION
+              queries can be used to extract data from other database tables.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-random text-primary"></i> Boolean-based SQLi
+            </h4>
+            <p>
+              Sends payloads like ' AND 1=1-- and ' AND 1=2-- to detect
+              differences in application responses that indicate vulnerability.
+            </p>
+          </div>
+        </div>
+
+        <div class="attack-example">
+          <h3 class="section-subtitle">How Our Scanner Detects SQLi</h3>
+          <p>
+            The scanner performs comprehensive testing based on the crawled
+            website data:
+          </p>
+
+          <div class="scan-process">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h5>URL Parameter Testing</h5>
+                <p>
+                  Tests all query parameters found during crawling with various
+                  SQLi payloads
+                </p>
+                <pre><code># Example tested URL
+https://example.com/search?q=test' OR 1=1--</code></pre>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h5>Form Field Testing</h5>
+                <p>
+                  Submits forms with malicious SQLi payloads in all text input
+                  fields
+                </p>
+                <pre><code># Example form submission
+POST /login HTTP/1.1
+username=admin'--&password=test</code></pre>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h5>Response Analysis</h5>
+                <p>
+                  Checks responses for database errors, unusual delays, or
+                  content differences
+                </p>
+                <pre><code># Detected MySQL error
+Warning: mysql_fetch_array() expects parameter 1 to be resource</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-impact">
+          <h3 class="section-subtitle">Potential Impacts</h3>
+          <div class="impact-grid">
+            <div class="impact-card danger">
+              <i class="fas fa-database"></i>
+              <h5>Data Theft</h5>
+              <p>
+                Extract sensitive information like user credentials, personal
+                data, or business records
+              </p>
+            </div>
+
+            <div class="impact-card warning">
+              <i class="fas fa-edit"></i>
+              <h5>Data Manipulation</h5>
+              <p>
+                Modify or delete database content, including prices, user
+                balances, or configurations
+              </p>
+            </div>
+
+            <div class="impact-card danger">
+              <i class="fas fa-user-secret"></i>
+              <h5>Authentication Bypass</h5>
+              <p>
+                Login as any user without knowing passwords using payloads like
+                ' OR '1'='1
+              </p>
+            </div>
+
+            <div class="impact-card warning">
+              <i class="fas fa-server"></i>
+              <h5>Database Takeover</h5>
+              <p>
+                Execute administrative commands leading to complete database
+                compromise
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-prevention">
+          <h3 class="section-subtitle">Prevention Techniques</h3>
+          <p>
+            Our scanner checks for these security measures and recommends them
+            if missing:
+          </p>
+
+          <div class="prevention-list">
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Parameterized Queries</h5>
+                <p>
+                  Use prepared statements with parameterized queries to separate
+                  SQL code from data
+                </p>
+                <pre><code># Python example with parameterized query
+cursor.execute("SELECT * FROM users WHERE username = %s", (username,))</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-filter"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Input Validation</h5>
+                <p>
+                  Implement strict input validation using allow lists for
+                  expected values
+                </p>
+                <pre><code># Validate username contains only alphanumeric chars
+if not re.match(r'^[a-zA-Z0-9]+$', username):
+    raise ValueError("Invalid username")</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-user-lock"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Least Privilege</h5>
+                <p>Database accounts should have minimal required privileges</p>
+                <pre><code># Don't use root/admin database accounts
+GRANT SELECT ON database.users TO 'webuser'@'localhost';</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-bug"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Error Handling</h5>
+                <p>
+                  Use custom error messages that don't reveal database structure
+                </p>
+                <pre><code># Generic error message
+catch (SQLException e) {
+    log.error("Database error");
+    return "An error occurred"; // Don't show actual error
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-resources">
+          <h3 class="section-subtitle">Additional Resources</h3>
+          <div class="resource-links">
+            <a
+              href="https://owasp.org/www-community/attacks/SQL_Injection"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> OWASP SQL Injection Guide
+            </a>
+            <a
+              href="https://portswigger.net/web-security/sql-injection"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> PortSwigger SQL Injection
+              Academy
+            </a>
+            <a
+              href="https://www.geeksforgeeks.org/sql-injection/"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> GeeksforGeeks SQL
+              Injection Tutorial
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="csrf" class="content-section">
+        <h2 class="attack-title">Cross-Site Request Forgery (CSRF)</h2>
+
+        <div class="attack-description">
+          <h3 class="section-subtitle">What is CSRF?</h3>
+          <p>
+            Cross-Site Request Forgery (CSRF) is an attack that forces an end
+            user to execute unwanted actions on a web application in which
+            they're currently authenticated. With a little help of social
+            engineering, attackers can trick users into performing actions they
+            didn't intend to perform.
+          </p>
+        </div>
+
+        <div class="attack-types">
+          <h3 class="section-subtitle">Types of CSRF Attacks</h3>
+          <p>Our scanner detects several types of CSRF vulnerabilities:</p>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-exchange-alt text-danger"></i> State-Changing
+              CSRF
+            </h4>
+            <p>
+              The scanner checks for forms performing state-changing operations
+              (POST, PUT, DELETE) without CSRF tokens. These forms are
+              vulnerable to unauthorized actions like password changes or fund
+              transfers.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-file-upload text-warning"></i> File Upload CSRF
+            </h4>
+            <p>
+              Detects file upload forms without CSRF protection, which could
+              allow attackers to upload malicious files to the server by
+              tricking authenticated users.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-key text-info"></i> Weak Token Implementation
+            </h4>
+            <p>
+              Identifies forms with CSRF tokens that have low entropy or
+              predictable patterns, making them vulnerable to token prediction
+              attacks.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-shield-alt text-primary"></i> Header-Based CSRF
+            </h4>
+            <p>
+              Checks for missing security headers like X-CSRF-Token or CSRF
+              protection mechanisms that rely solely on headers which might be
+              bypassable.
+            </p>
+          </div>
+        </div>
+
+        <div class="attack-example">
+          <h3 class="section-subtitle">How Our Scanner Detects CSRF</h3>
+          <p>
+            The scanner performs comprehensive CSRF testing based on the crawled
+            website data:
+          </p>
+
+          <div class="scan-process">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h5>Form Analysis</h5>
+                <p>
+                  Examines all forms to identify state-changing operations
+                  (POST, PUT, DELETE)
+                </p>
+                <pre><code># Example vulnerable form
+&lt;form action="/transfer" method="POST"&gt;
+  &lt;input type="text" name="amount"&gt;
+  &lt;input type="text" name="account"&gt;
+&lt;/form&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h5>Token Detection</h5>
+                <p>
+                  Checks for presence and quality of CSRF tokens in forms and
+                  cookies
+                </p>
+                <pre><code># Example weak token (low entropy)
+&lt;input type="hidden" name="csrf" value="12345"&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h5>Header Verification</h5>
+                <p>
+                  Verifies presence of security headers like X-CSRF-Token or
+                  SameSite cookie attributes
+                </p>
+                <pre><code># Missing security headers
+HTTP/1.1 200 OK
+Content-Type: text/html
+# Missing: X-CSRF-Token, X-Frame-Options</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-impact">
+          <h3 class="section-subtitle">Potential Impacts</h3>
+          <div class="impact-grid">
+            <div class="impact-card danger">
+              <i class="fas fa-user-shield"></i>
+              <h5>Account Takeover</h5>
+              <p>
+                Change email/password or perform actions on behalf of the user
+              </p>
+            </div>
+
+            <div class="impact-card warning">
+              <i class="fas fa-money-bill-wave"></i>
+              <h5>Financial Fraud</h5>
+              <p>Initiate unauthorized transactions or fund transfers</p>
+            </div>
+
+            <div class="impact-card danger">
+              <i class="fas fa-database"></i>
+              <h5>Data Manipulation</h5>
+              <p>Modify or delete user data, settings, or preferences</p>
+            </div>
+
+            <div class="impact-card warning">
+              <i class="fas fa-file-upload"></i>
+              <h5>Malicious Uploads</h5>
+              <p>
+                Upload malicious files to the server through file upload forms
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-prevention">
+          <h3 class="section-subtitle">Prevention Techniques</h3>
+          <p>
+            Our scanner checks for these security measures and recommends them
+            if missing:
+          </p>
+
+          <div class="prevention-list">
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-key"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>CSRF Tokens</h5>
+                <p>
+                  Implement unique, unpredictable CSRF tokens for each user
+                  session
+                </p>
+                <pre><code># Example CSRF token implementation
+&lt;input type="hidden" name="csrf_token" value="a1b2c3d4e5f6"&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>SameSite Cookies</h5>
+                <p>Set SameSite attribute on session cookies to prevent CSRF</p>
+                <pre><code># Set-Cookie header with SameSite
+Set-Cookie: sessionid=12345; SameSite=Lax; Secure; HttpOnly</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Security Headers</h5>
+                <p>
+                  Implement security headers like X-CSRF-Token and
+                  X-Frame-Options
+                </p>
+                <pre><code># Example security headers
+X-CSRF-Token: required
+X-Frame-Options: DENY
+Content-Security-Policy: frame-ancestors 'none'</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-check-double"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Double Submit Cookie</h5>
+                <p>
+                  Use double submit cookie pattern for stateless CSRF protection
+                </p>
+                <pre><code>// Set random token in cookie and form
+document.cookie = "csrf_token=abc123";
+form.csrf_token.value = "abc123";</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-resources">
+          <h3 class="section-subtitle">Additional Resources</h3>
+          <div class="resource-links">
+            <a
+              href="https://owasp.org/www-community/attacks/csrf"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> OWASP CSRF Guide
+            </a>
+            <a
+              href="https://portswigger.net/web-security/csrf"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> PortSwigger CSRF Academy
+            </a>
+            <a
+              href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> OWASP CSRF Prevention
+              Cheat Sheet
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="ssrf" class="content-section">
+        <h2 class="attack-title">Server-Side Request Forgery (SSRF)</h2>
+
+        <div class="attack-description">
+          <h3 class="section-subtitle">What is SSRF?</h3>
+          <p>
+            Server-Side Request Forgery (SSRF) is a vulnerability that allows an
+            attacker to make requests from the server to internal or external
+            resources. Attackers can exploit this to access sensitive data,
+            interact with internal services, or bypass network security
+            controls.
+          </p>
+        </div>
+
+        <div class="attack-types">
+          <h3 class="section-subtitle">Types of SSRF Attacks</h3>
+          <p>Our scanner detects several types of SSRF vulnerabilities:</p>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-network-wired text-danger"></i> Internal Network
+              Access
+            </h4>
+            <p>
+              Detects endpoints that allow accessing internal network resources
+              through URL parameters, potentially exposing internal services or
+              sensitive data.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-cloud text-warning"></i> Cloud Metadata
+              Exploitation
+            </h4>
+            <p>
+              Identifies endpoints vulnerable to cloud metadata service attacks
+              (like AWS EC2 metadata), which could expose cloud credentials and
+              configuration.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-server text-info"></i> Local File Inclusion
+            </h4>
+            <p>
+              Checks for URL parameters that might allow reading local files
+              using file:// protocol or other local resource access methods.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-globe text-primary"></i> External Service
+              Interaction
+            </h4>
+            <p>
+              Detects endpoints that make requests to external services based on
+              user input, which could be abused to interact with third-party
+              services.
+            </p>
+          </div>
+        </div>
+
+        <div class="attack-example">
+          <h3 class="section-subtitle">How Our Scanner Detects SSRF</h3>
+          <p>
+            The scanner performs comprehensive SSRF testing based on the crawled
+            website data:
+          </p>
+
+          <div class="scan-process">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h5>URL Parameter Testing</h5>
+                <p>
+                  Tests URL parameters that accept URLs or IP addresses with
+                  SSRF payloads
+                </p>
+                <pre><code># Example tested URL
+https://example.com/fetch?url=http://169.254.169.254/latest/meta-data/</code></pre>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h5>File Protocol Testing</h5>
+                <p>Attempts to access local files through file:// protocol</p>
+                <pre><code># Example file protocol test
+https://example.com/export?file=file:///etc/passwd</code></pre>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h5>Internal Network Scanning</h5>
+                <p>
+                  Tests for access to common internal network addresses and
+                  services
+                </p>
+                <pre><code># Example internal IP test
+https://example.com/proxy?url=http://192.168.1.1/admin</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-impact">
+          <h3 class="section-subtitle">Potential Impacts</h3>
+          <div class="impact-grid">
+            <div class="impact-card danger">
+              <i class="fas fa-key"></i>
+              <h5>Credential Theft</h5>
+              <p>
+                Access cloud metadata services to steal credentials and access
+                keys
+              </p>
+            </div>
+
+            <div class="impact-card warning">
+              <i class="fas fa-network-wired"></i>
+              <h5>Internal Network Access</h5>
+              <p>Interact with internal services not exposed to the internet</p>
+            </div>
+
+            <div class="impact-card danger">
+              <i class="fas fa-file-alt"></i>
+              <h5>Sensitive File Access</h5>
+              <p>
+                Read sensitive local files like /etc/passwd or configuration
+                files
+              </p>
+            </div>
+
+            <div class="impact-card warning">
+              <i class="fas fa-server"></i>
+              <h5>Service Exploitation</h5>
+              <p>
+                Exploit vulnerable internal services like Redis or Memcached
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-prevention">
+          <h3 class="section-subtitle">Prevention Techniques</h3>
+          <p>
+            Our scanner checks for these security measures and recommends them
+            if missing:
+          </p>
+
+          <div class="prevention-list">
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-filter"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Input Validation</h5>
+                <p>
+                  Implement strict validation of user-supplied URLs and IP
+                  addresses
+                </p>
+                <pre><code># Validate URL against allowlist
+allowed_domains = ['example.com', 'trusted.org']
+if not any(urlparse(input_url).netloc.endswith(d) for d in allowed_domains):
+    raise ValueError("Invalid URL")</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-ban"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Block Internal Requests</h5>
+                <p>
+                  Prevent requests to internal IP addresses and reserved ranges
+                </p>
+                <pre><code># Block internal IPs
+internal_ips = ['127.0.0.1', '10.0.0.0/8', '192.168.0.0/16']
+if any(ipaddress.ip_address(parsed_ip) in internal_ips):
+    raise ValueError("Internal IP blocked")</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-cloud"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Cloud Metadata Protection</h5>
+                <p>
+                  Implement protections against cloud metadata service access
+                </p>
+                <pre><code># Block AWS metadata endpoint
+if url.startswith('http://169.254.169.254/'):
+    raise ValueError("Metadata service access blocked")</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-network-wired"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Network Segmentation</h5>
+                <p>
+                  Use network segmentation to limit server access to internal
+                  resources
+                </p>
+                <pre><code># Example network policy
+- Allow outbound traffic only to specific external services
+- Block all internal network traffic except required services</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-resources">
+          <h3 class="section-subtitle">Additional Resources</h3>
+          <div class="resource-links">
+            <a
+              href="https://owasp.org/www-community/attacks/Server_Side_Request_Forgery"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> OWASP SSRF Guide
+            </a>
+            <a
+              href="https://portswigger.net/web-security/ssrf"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> PortSwigger SSRF Academy
+            </a>
+            <a
+              href="https://cloudsecwiki.com/ssrf.html"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> Cloud Security Wiki -
+              SSRF
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="xss" class="content-section">
+        <h2 class="attack-title">Cross-Site Scripting (XSS)</h2>
+
+        <div class="attack-description">
+          <h3 class="section-subtitle">What is XSS?</h3>
+          <p>
+            Cross-Site Scripting (XSS) is a vulnerability that allows attackers
+            to inject malicious scripts into web pages viewed by other users.
+            These scripts can steal sensitive data, perform actions on behalf of
+            users, or deface websites.
+          </p>
+        </div>
+
+        <div class="attack-types">
+          <h3 class="section-subtitle">Types of XSS Attacks</h3>
+          <p>Our scanner detects several types of XSS vulnerabilities:</p>
+
+          <div class="type-card">
+            <h4><i class="fas fa-code text-danger"></i> Reflected XSS</h4>
+            <p>
+              Detects XSS where malicious scripts are reflected off the web
+              server, such as in error messages, search results, or any response
+              that includes some or all of the input sent to the server.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4><i class="fas fa-database text-warning"></i> Stored XSS</h4>
+            <p>
+              Identifies XSS where the malicious script is permanently stored on
+              the target servers, such as in a database, message forum, visitor
+              log, or comment field.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-window-maximize text-info"></i> DOM-based XSS
+            </h4>
+            <p>
+              Checks for XSS where the vulnerability exists in client-side code
+              rather than server-side code, often through unsafe JavaScript
+              handling of user input.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4><i class="fas fa-shield-alt text-primary"></i> Self-XSS</h4>
+            <p>
+              Detects XSS that requires social engineering to trick users into
+              pasting malicious code into their browser, often combined with
+              other attacks.
+            </p>
+          </div>
+        </div>
+
+        <div class="attack-example">
+          <h3 class="section-subtitle">How Our Scanner Detects XSS</h3>
+          <p>
+            The scanner performs comprehensive XSS testing based on the crawled
+            website data:
+          </p>
+
+          <div class="scan-process">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h5>Input Field Testing</h5>
+                <p>
+                  Tests all input fields (URL params, form inputs) with XSS
+                  payloads
+                </p>
+                <pre><code># Example tested URL
+https://example.com/search?q=&lt;script&gt;alert(1)&lt;/script&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h5>Response Analysis</h5>
+                <p>
+                  Checks responses for reflection and execution of injected
+                  scripts
+                </p>
+                <pre><code># Example vulnerable response
+&lt;p&gt;Search results for: &lt;script&gt;alert(1)&lt;/script&gt;&lt;/p&gt;</code></pre>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h5>DOM Analysis</h5>
+                <p>
+                  Analyzes JavaScript code for unsafe handling of user input
+                </p>
+                <pre><code># Example vulnerable JavaScript
+document.write('Hello ' + userInput); // Unsafe</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-impact">
+          <h3 class="section-subtitle">Potential Impacts</h3>
+          <div class="impact-grid">
+            <div class="impact-card danger">
+              <i class="fas fa-cookie"></i>
+              <h5>Session Hijacking</h5>
+              <p>Steal session cookies to impersonate users</p>
+            </div>
+
+            <div class="impact-card warning">
+              <i class="fas fa-keyboard"></i>
+              <h5>Keylogging</h5>
+              <p>Capture keystrokes including passwords and sensitive data</p>
+            </div>
+
+            <div class="impact-card danger">
+              <i class="fas fa-user-secret"></i>
+              <h5>Account Takeover</h5>
+              <p>Perform actions on behalf of authenticated users</p>
+            </div>
+
+            <div class="impact-card warning">
+              <i class="fas fa-desktop"></i>
+              <h5>Defacement</h5>
+              <p>Modify website content or redirect to malicious sites</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-prevention">
+          <h3 class="section-subtitle">Prevention Techniques</h3>
+          <p>
+            Our scanner checks for these security measures and recommends them
+            if missing:
+          </p>
+
+          <div class="prevention-list">
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-code"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Output Encoding</h5>
+                <p>Properly encode all user-controlled data before output</p>
+                <pre><code># HTML encoding example
+from html import escape
+safe_output = escape(user_input)</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-filter"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Input Validation</h5>
+                <p>
+                  Validate and sanitize all user input based on expected content
+                </p>
+                <pre><code># Allow only alphanumeric input
+if not re.match(r'^[a-zA-Z0-9]+$', input):
+    raise ValueError("Invalid input")</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Content Security Policy</h5>
+                <p>
+                  Implement CSP to restrict sources of scripts and other
+                  resources
+                </p>
+                <pre><code># Example CSP header
+Content-Security-Policy: default-src 'self'; script-src 'self'</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-cookie"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>HttpOnly Cookies</h5>
+                <p>Mark cookies as HttpOnly to prevent JavaScript access</p>
+                <pre><code># Set secure session cookie
+Set-Cookie: sessionid=12345; HttpOnly; Secure; SameSite=Lax</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-resources">
+          <h3 class="section-subtitle">Additional Resources</h3>
+          <div class="resource-links">
+            <a
+              href="https://owasp.org/www-community/attacks/xss/"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> OWASP XSS Guide
+            </a>
+            <a
+              href="https://portswigger.net/web-security/cross-site-scripting"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> PortSwigger XSS Academy
+            </a>
+            <a
+              href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> OWASP XSS Prevention
+              Cheat Sheet
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div id="directory-traversal" class="content-section">
+        <h2 class="attack-title">Directory Traversal</h2>
+
+        <div class="attack-description">
+          <h3 class="section-subtitle">What is Directory Traversal?</h3>
+          <p>
+            Directory Traversal (Path Traversal) is a vulnerability that allows
+            attackers to access files and directories outside the web server's
+            root directory. By manipulating file paths with "../" sequences or
+            absolute paths, attackers can read sensitive files like
+            configuration files, passwords, or system files.
+          </p>
+        </div>
+
+        <div class="attack-types">
+          <h3 class="section-subtitle">Types of Directory Traversal</h3>
+          <p>
+            Our scanner detects several types of directory traversal
+            vulnerabilities:
+          </p>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-folder-open text-danger"></i> Basic Path
+              Traversal
+            </h4>
+            <p>
+              Detects classic "../" sequences that allow navigating up the
+              directory tree to access files outside the web root directory.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-file-code text-warning"></i> Encoded Traversal
+            </h4>
+            <p>
+              Identifies URL-encoded or double-encoded traversal sequences that
+              might bypass simple filters (e.g., %2e%2e%2f for ../).
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4>
+              <i class="fas fa-server text-info"></i> Absolute Path Traversal
+            </h4>
+            <p>
+              Checks for absolute path references that might expose system files
+              when the server incorrectly handles them.
+            </p>
+          </div>
+
+          <div class="type-card">
+            <h4><i class="fas fa-compress-alt text-primary"></i> Zip Slip</h4>
+            <p>
+              Detects potential Zip Slip vulnerabilities in file upload
+              functionality where malicious zip archives contain paths with
+              traversal sequences.
+            </p>
+          </div>
+        </div>
+
+        <div class="attack-example">
+          <h3 class="section-subtitle">
+            How Our Scanner Detects Directory Traversal
+          </h3>
+          <p>
+            The scanner performs comprehensive directory traversal testing based
+            on the crawled website data:
+          </p>
+
+          <div class="scan-process">
+            <div class="process-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h5>File Parameter Testing</h5>
+                <p>
+                  Tests parameters that accept file paths with traversal
+                  sequences
+                </p>
+                <pre><code># Example tested URL
+https://example.com/load?file=../../../../etc/passwd</code></pre>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h5>Encoded Payloads</h5>
+                <p>Uses URL-encoded and double-encoded traversal sequences</p>
+                <pre><code># Example encoded test
+https://example.com/view?file=%2e%2e%2f%2e%2e%2fetc/passwd</code></pre>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h5>Response Analysis</h5>
+                <p>
+                  Checks responses for known file contents or error messages
+                </p>
+                <pre><code># Example vulnerable response
+root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-impact">
+          <h3 class="section-subtitle">Potential Impacts</h3>
+          <div class="impact-grid">
+            <div class="impact-card danger">
+              <i class="fas fa-file-alt"></i>
+              <h5>Sensitive File Exposure</h5>
+              <p>Read configuration files, passwords, or system files</p>
+            </div>
+
+            <div class="impact-card warning">
+              <i class="fas fa-key"></i>
+              <h5>Credential Theft</h5>
+              <p>Access files containing database credentials or API keys</p>
+            </div>
+
+            <div class="impact-card danger">
+              <i class="fas fa-code"></i>
+              <h5>Source Code Disclosure</h5>
+              <p>
+                View application source code leading to further vulnerabilities
+              </p>
+            </div>
+
+            <div class="impact-card warning">
+              <i class="fas fa-server"></i>
+              <h5>System Compromise</h5>
+              <p>Access system files that could lead to server compromise</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-prevention">
+          <h3 class="section-subtitle">Prevention Techniques</h3>
+          <p>
+            Our scanner checks for these security measures and recommends them
+            if missing:
+          </p>
+
+          <div class="prevention-list">
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-filter"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Input Validation</h5>
+                <p>
+                  Validate user input against allow lists of permitted
+                  characters
+                </p>
+                <pre><code># Validate filename contains only permitted chars
+if not re.match(r'^[a-zA-Z0-9_\-\.]+$', filename):
+    raise ValueError("Invalid filename")</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-folder"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Path Canonicalization</h5>
+                <p>Resolve paths to their canonical form before processing</p>
+                <pre><code># Python example
+from os.path import realpath, join
+safe_path = realpath(join('/webroot', user_input))</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Web Root Enforcement</h5>
+                <p>
+                  Ensure all file operations stay within the web root directory
+                </p>
+                <pre><code># Ensure path stays within webroot
+if not requested_path.startswith('/webroot/'):
+    raise ValueError("Path traversal attempt")</code></pre>
+              </div>
+            </div>
+
+            <div class="prevention-item">
+              <div class="prevention-icon">
+                <i class="fas fa-user-lock"></i>
+              </div>
+              <div class="prevention-content">
+                <h5>Least Privilege</h5>
+                <p>
+                  Run web server with minimal privileges to limit file access
+                </p>
+                <pre><code># Run as dedicated user with restricted access
+sudo chown -R www-data:www-data /var/www
+sudo chmod -R 750 /var/www</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="attack-resources">
+          <h3 class="section-subtitle">Additional Resources</h3>
+          <div class="resource-links">
+            <a
+              href="https://owasp.org/www-community/attacks/Path_Traversal"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> OWASP Path Traversal
+              Guide
+            </a>
+            <a
+              href="https://portswigger.net/web-security/file-path-traversal"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> PortSwigger Directory
+              Traversal Academy
+            </a>
+            <a
+              href="https://github.com/snyk/zip-slip-vulnerability"
+              target="_blank"
+              class="resource-link"
+            >
+              <i class="fas fa-external-link-alt"></i> Zip Slip Vulnerability
+              Information
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  function showContent(sectionId) {
+    document.querySelectorAll(".sidebar-link").forEach((link) => {
+      link.classList.remove("active");
+    });
+    event.currentTarget.classList.add("active");
+
+    document.querySelectorAll(".content-section").forEach((section) => {
+      section.classList.remove("active");
+    });
+    document.getElementById(sectionId).classList.add("active");
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %} {% endblock %}</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary: #f59e0b;
+        --dark: #1e293b;
+        --light: #f8fafc;
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --info: #3b82f6;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+      }
+
+      .navbar-custom {
+        background-color: var(--dark);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 0.75rem 2rem;
+        transition: all 0.3s ease;
+      }
+
+      .navbar-custom.scrolled {
+        padding: 0.5rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .navbar-brand {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: white;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .navbar-brand::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--secondary);
+        transition: width 0.3s ease;
+      }
+
+      .navbar-brand:hover::after {
+        width: 100%;
+      }
+
+      .nav-link {
+        font-size: 1rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0 0.5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+      }
+
+      .nav-link::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 2px;
+        background-color: var(--secondary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link:focus {
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      .nav-link:hover::before,
+      .nav-item.active .nav-link::before {
+        width: 70%;
+      }
+
+      .nav-item.active .nav-link {
+        color: white;
+        font-weight: 600;
+      }
+
+      .dropdown-menu {
+        background-color: var(--dark);
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        padding: 0.5rem 0;
+      }
+
+      .dropdown-item {
+        color: rgba(255, 255, 255, 0.8);
+        padding: 0.5rem 1.5rem;
+        transition: all 0.2s ease;
+      }
+
+      .dropdown-item:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: white;
+        transform: translateX(5px);
+      }
+
+      .navbar-toggler {
+        border: none;
+        color: white;
+      }
+
+      .navbar-toggler:focus {
+        box-shadow: none;
+      }
+
+      .main-container {
+        padding-top: 80px;
+        min-height: calc(100vh - 80px);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .pulse {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+      <div class="container-fluid">
+        <a
+          class="navbar-brand animate__animated animate__fadeIn"
+          href="{{ url_for('home_page') }}"
+          >WEBGUARD</a
+        >
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li
+              class="nav-item animate__animated animate__fadeIn"
+              data-delay="100ms"
+            >
+              <a
+                class="nav-link {{ 'active' if active_page == 'home' }}"
+                href="{{ url_for('home_page') }}"
+              >
+                <i class="fas fa-home"></i> Home
+              </a>
+            </li>
+            <li
+              class="nav-item animate__animated animate__fadeIn"
+              data-delay="150ms"
+            >
+              <a
+                class="nav-link {{ 'active' if active_page == 'dashboard' }}"
+                href="{{ url_for('dashboard_page') }}"
+              >
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+              </a>
+            </li>
+            <li
+              class="nav-item animate__animated animate__fadeIn"
+              data-delay="200ms"
+            >
+              <a
+                class="nav-link {{ 'active' if active_page == 'scanner' }}"
+                href="{{ url_for('scanner_page') }}"
+                id="scanner-nav-link"
+              >
+                <i class="fas fa-search"></i> Scanner
+              </a>
+            </li>
+            <li
+              class="nav-item animate__animated animate__fadeIn"
+              data-delay="250ms"
+            >
+              <a
+                class="nav-link {{ 'active' if active_page == 'attack_info' }}"
+                href="{{ url_for('attack_info_page') }}"
+              >
+                <i class="fas fa-shield-alt"></i> Attack Info
+              </a>
+            </li>
+            <li
+              class="nav-item animate__animated animate__fadeIn"
+              data-delay="300ms"
+            >
+              <a
+                class="nav-link {{ 'active' if active_page == 'learning' }}"
+                href="{{ url_for('learning_page') }}"
+              >
+                <i class="fas fa-graduation-cap"></i> Learning
+              </a>
+            </li>
+            <li
+              class="nav-item dropdown animate__animated animate__fadeIn"
+              data-delay="400ms"
+            >
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="fas fa-ellipsis-h"></i> More
+              </a>
+              <ul
+                class="dropdown-menu dropdown-menu-end animate__animated animate__fadeIn"
+              >
+                <li>
+                  <a class="dropdown-item" href="{{ url_for('about_page') }}"
+                    ><i class="fas fa-info-circle me-2"></i> About Us</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-container">{% block content %} {% endblock %}</main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar-custom");
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const animatedElements = document.querySelectorAll("[data-delay]");
+        animatedElements.forEach((el) => {
+          const delay = el.getAttribute("data-delay") || "0";
+          el.style.animationDelay = delay;
+        });
+      });
+
+      document
+        .getElementById("scanner-nav-link")
+        .addEventListener("click", function (e) {
+          if (window.location.pathname === this.getAttribute("href")) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+    </script>
+  </body>
+</html>

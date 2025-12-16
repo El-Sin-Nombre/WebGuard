@@ -1,0 +1,601 @@
+{% extends 'navbar.html' %} {% block title %} Learning Center {% endblock %} {%
+block content %}
+<style>
+  .learning-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .learning-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .learning-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .learning-title::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 2px;
+  }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .resource-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .resource-image {
+    height: 180px;
+    background-color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .resource-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .resource-card:hover .resource-image img {
+    transform: scale(1.05);
+  }
+
+  .resource-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .resource-category {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: rgba(37, 99, 235, 0.1);
+    color: var(--primary);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .resource-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+  }
+
+  .resource-description {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+
+  .resource-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--primary);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .resource-link:hover {
+    color: var(--primary-dark);
+    transform: translateX(5px);
+  }
+
+  .resource-link i {
+    margin-left: 0.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .resource-link:hover i {
+    transform: translateX(3px);
+  }
+
+  .learning-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+  }
+
+  .category-btn {
+    padding: 0.5rem 1.25rem;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 50px;
+    color: #64748b;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .category-btn:hover,
+  .category-btn.active {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .resource-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+
+  .resource-duration {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .resource-level {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .search-container {
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid #e2e8f0;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    padding-left: 3rem;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+  }
+
+  @media (max-width: 768px) {
+    .resources-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .learning-title {
+      font-size: 1.8rem;
+    }
+  }
+</style>
+
+<div class="learning-container">
+  <div class="learning-header">
+    <h1 class="learning-title">Web Security Learning Center</h1>
+    <p>
+      Expand your knowledge with our curated security resources and tutorials
+    </p>
+  </div>
+
+  <div class="search-container">
+    <i class="fas fa-search search-icon"></i>
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search resources..."
+      id="searchInput"
+    />
+  </div>
+
+  <div class="learning-categories">
+    <button class="category-btn active" data-category="all">All</button>
+    <button class="category-btn" data-category="beginners">Beginners</button>
+    <button class="category-btn" data-category="developers">Developers</button>
+    <button class="category-btn" data-category="pentesting">
+      Penetration Testing
+    </button>
+    <button class="category-btn" data-category="securecoding">
+      Secure Coding
+    </button>
+    <button class="category-btn" data-category="certifications">
+      Certifications
+    </button>
+  </div>
+
+  <div class="resources-grid" id="resourcesGrid">
+    <div
+      class="resource-card"
+      data-categories="securecoding"
+      data-search="owasp top 10 web security explained guide"
+    >
+      <div class="resource-image">
+        <img
+          src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          alt="OWASP Top 10"
+        />
+      </div>
+      <div class="resource-content">
+        <span class="resource-category">Secure Coding</span>
+        <h3 class="resource-title">OWASP Top 10 Explained</h3>
+        <p class="resource-description">
+          Learn about the most critical web application security risks and how
+          to prevent them in your applications. Includes real-world examples and
+          mitigation techniques.
+        </p>
+        <div class="resource-meta">
+          <span class="resource-duration"
+            ><i class="far fa-clock"></i> 45 min read</span
+          >
+          <span class="resource-level"
+            ><i class="fas fa-signal"></i> Intermediate</span
+          >
+        </div>
+        <a
+          href="https://owasp.org/www-project-top-ten/"
+          target="_blank"
+          class="resource-link"
+        >
+          Read Guide <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="resource-card"
+      data-categories="developers"
+      data-search="xss cross site scripting prevention guide"
+    >
+      <div class="resource-image">
+        <img
+          src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          alt="XSS Prevention"
+        />
+      </div>
+      <div class="resource-content">
+        <span class="resource-category">Developers</span>
+        <h3 class="resource-title">Preventing XSS Attacks</h3>
+        <p class="resource-description">
+          Comprehensive guide to Cross-Site Scripting vulnerabilities and modern
+          defense techniques including Content Security Policy (CSP)
+          implementation.
+        </p>
+        <div class="resource-meta">
+          <span class="resource-duration"
+            ><i class="far fa-clock"></i> 30 min read</span
+          >
+          <span class="resource-level"
+            ><i class="fas fa-signal"></i> Advanced</span
+          >
+        </div>
+        <a
+          href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+          target="_blank"
+          class="resource-link"
+        >
+          Read Guide <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="resource-card"
+      data-categories="beginners"
+      data-search="sql injection database security fundamentals"
+    >
+      <div class="resource-image">
+        <img
+          src="https://images.unsplash.com/photo-1548092372-0d1bd40894a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          alt="SQL Injection"
+        />
+      </div>
+      <div class="resource-content">
+        <span class="resource-category">Beginners</span>
+        <h3 class="resource-title">SQL Injection Fundamentals</h3>
+        <p class="resource-description">
+          Understand how SQL injection works through practical examples and
+          learn how to protect your database from these attacks using
+          parameterized queries and ORMs.
+        </p>
+        <div class="resource-meta">
+          <span class="resource-duration"
+            ><i class="far fa-clock"></i> 25 min read</span
+          >
+          <span class="resource-level"
+            ><i class="fas fa-signal"></i> Beginner</span
+          >
+        </div>
+        <a
+          href="https://owasp.org/www-community/attacks/SQL_Injection"
+          target="_blank"
+          class="resource-link"
+        >
+          Read Guide <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="resource-card"
+      data-categories="pentesting"
+      data-search="web application penetration testing guide"
+    >
+      <div class="resource-image">
+        <img
+          src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          alt="Penetration Testing"
+        />
+      </div>
+      <div class="resource-content">
+        <span class="resource-category">Penetration Testing</span>
+        <h3 class="resource-title">Web App Pen Testing Guide</h3>
+        <p class="resource-description">
+          Step-by-step guide to conducting professional penetration tests on web
+          applications, covering tools like Burp Suite and OWASP ZAP.
+        </p>
+        <div class="resource-meta">
+          <span class="resource-duration"
+            ><i class="far fa-clock"></i> 1 hour read</span
+          >
+          <span class="resource-level"
+            ><i class="fas fa-signal"></i> Advanced</span
+          >
+        </div>
+        <a
+          href="https://owasp.org/www-project-web-security-testing-guide/"
+          target="_blank"
+          class="resource-link"
+        >
+          Read Guide <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="resource-card"
+      data-categories="securecoding"
+      data-search="authentication security best practices"
+    >
+      <div class="resource-image">
+        <img
+          src="https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          alt="Authentication Security"
+        />
+      </div>
+      <div class="resource-content">
+        <span class="resource-category">Secure Coding</span>
+        <h3 class="resource-title">Authentication Best Practices</h3>
+        <p class="resource-description">
+          Learn how to implement secure authentication systems with multi-factor
+          authentication, proper password hashing, and session management.
+        </p>
+        <div class="resource-meta">
+          <span class="resource-duration"
+            ><i class="far fa-clock"></i> 40 min read</span
+          >
+          <span class="resource-level"
+            ><i class="fas fa-signal"></i> Intermediate</span
+          >
+        </div>
+        <a
+          href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+          target="_blank"
+          class="resource-link"
+        >
+          Read Guide <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="resource-card"
+      data-categories="developers"
+      data-search="secure api development rest best practices"
+    >
+      <div class="resource-image">
+        <img
+          src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          alt="API Security"
+        />
+      </div>
+      <div class="resource-content">
+        <span class="resource-category">Developers</span>
+        <h3 class="resource-title">Secure API Development</h3>
+        <p class="resource-description">
+          Best practices for building secure RESTful APIs including proper
+          authentication, rate limiting, input validation, and CORS
+          configuration.
+        </p>
+        <div class="resource-meta">
+          <span class="resource-duration"
+            ><i class="far fa-clock"></i> 35 min read</span
+          >
+          <span class="resource-level"
+            ><i class="fas fa-signal"></i> Intermediate</span
+          >
+        </div>
+        <a
+          href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+          target="_blank"
+          class="resource-link"
+        >
+          Read Guide <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="resource-card"
+      data-categories="certifications"
+      data-search="ceh certified ethical hacker exam preparation"
+    >
+      <div class="resource-image">
+        <img
+          src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          alt="CEH Certification"
+        />
+      </div>
+      <div class="resource-content">
+        <span class="resource-category">Certifications</span>
+        <h3 class="resource-title">CEH Exam Preparation</h3>
+        <p class="resource-description">
+          Complete roadmap for Certified Ethical Hacker certification with study
+          resources, practice exams, and hands-on lab recommendations.
+        </p>
+        <div class="resource-meta">
+          <span class="resource-duration"
+            ><i class="far fa-clock"></i> 2 hour read</span
+          >
+          <span class="resource-level"
+            ><i class="fas fa-signal"></i> Advanced</span
+          >
+        </div>
+        <a
+          href="https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/"
+          target="_blank"
+          class="resource-link"
+        >
+          Learn More <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="resource-card"
+      data-categories="beginners"
+      data-search="https ssl tls web security basics"
+    >
+      <div class="resource-image">
+        <img
+          src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60"
+          alt="HTTPS Security"
+        />
+      </div>
+      <div class="resource-content">
+        <span class="resource-category">Beginners</span>
+        <h3 class="resource-title">HTTPS & SSL/TLS Explained</h3>
+        <p class="resource-description">
+          Understand how HTTPS works, the importance of SSL/TLS certificates,
+          and how to properly implement them on your website.
+        </p>
+        <div class="resource-meta">
+          <span class="resource-duration"
+            ><i class="far fa-clock"></i> 20 min read</span
+          >
+          <span class="resource-level"
+            ><i class="fas fa-signal"></i> Beginner</span
+          >
+        </div>
+        <a href="https://https.cio.gov/" target="_blank" class="resource-link">
+          Read Guide <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const categoryBtns = document.querySelectorAll(".category-btn");
+    const resources = document.querySelectorAll(".resource-card");
+    const searchInput = document.getElementById("searchInput");
+
+    categoryBtns.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const category = this.dataset.category;
+
+        categoryBtns.forEach((b) => b.classList.remove("active"));
+        this.classList.add("active");
+
+        resources.forEach((resource) => {
+          if (
+            category === "all" ||
+            resource.dataset.categories.includes(category)
+          ) {
+            resource.style.display = "flex";
+          } else {
+            resource.style.display = "none";
+          }
+        });
+      });
+    });
+
+    searchInput.addEventListener("input", function () {
+      const searchTerm = this.value.toLowerCase();
+
+      resources.forEach((resource) => {
+        const searchData = resource.dataset.search.toLowerCase();
+        const isVisible = searchData.includes(searchTerm);
+
+        const activeCategory = document.querySelector(".category-btn.active")
+          .dataset.category;
+        const matchesCategory =
+          activeCategory === "all" ||
+          resource.dataset.categories.includes(activeCategory);
+
+        resource.style.display = isVisible && matchesCategory ? "flex" : "none";
+      });
+    });
+
+    resources.forEach((resource) => {
+      resource.style.display = "flex";
+    });
+  });
+</script>
+
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+/>
+{% endblock %}

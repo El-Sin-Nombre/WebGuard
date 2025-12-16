@@ -1,0 +1,211 @@
+{
+  "scan_id": "csrf_1765869460",
+  "target_url": "http://testaspnet.vulnweb.com",
+  "timestamp": 1765869460.1881878,
+  "vulnerabilities": [
+    {
+      "url": "http://testaspnet.vulnweb.com/about.aspx",
+      "form_method": "POST",
+      "form_action": "about.aspx",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing",
+        "SameSite attribute missing in cookies"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/ReadNews.aspx?id=3&NewsAd=ads%2fdef.html",
+      "form_method": "POST",
+      "form_action": "ReadNews.aspx?id=3&NewsAd=ads%2fdef.html",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/login.aspx",
+      "form_method": "POST",
+      "form_action": "login.aspx",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/Signup.aspx",
+      "form_method": "POST",
+      "form_action": "Signup.aspx",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/Comments.aspx?id=3",
+      "form_method": "POST",
+      "form_action": "Comments.aspx?id=3",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/ReadNews.aspx?id=2&NewsAd=ads%2fdef.html",
+      "form_method": "POST",
+      "form_action": "ReadNews.aspx?id=2&NewsAd=ads%2fdef.html",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/ReadNews.aspx?id=3",
+      "form_method": "POST",
+      "form_action": "ReadNews.aspx?id=3",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/ReadNews.aspx?id=2",
+      "form_method": "POST",
+      "form_action": "ReadNews.aspx?id=2",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/ReadNews.aspx?id=0&NewsAd=ads%2fdef.html",
+      "form_method": "POST",
+      "form_action": "ReadNews.aspx?id=0&NewsAd=ads%2fdef.html",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/ReadNews.aspx?id=0",
+      "form_method": "POST",
+      "form_action": "ReadNews.aspx?id=0",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/default.aspx",
+      "form_method": "POST",
+      "form_action": "default.aspx",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/Comments.aspx?id=2",
+      "form_method": "POST",
+      "form_action": "Comments.aspx?id=2",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    },
+    {
+      "url": "http://testaspnet.vulnweb.com/Comments.aspx?id=0",
+      "form_method": "POST",
+      "form_action": "Comments.aspx?id=0",
+      "csrf_fields": [],
+      "protections": [
+        "X-CSRF-Token missing",
+        "X-XSRF-Token missing",
+        "X-Frame-Options missing",
+        "Content-Security-Policy missing"
+      ],
+      "vulnerable": true,
+      "description": "No CSRF protection token found in state-changing form",
+      "token_validation": false
+    }
+  ],
+  "scan_type": "CSRF",
+  "summary": {
+    "total_pages_scanned": 13,
+    "vulnerable_forms": 13,
+    "protected_forms": 0,
+    "requests_made": 14,
+    "scan_duration": 7.31
+  }
+}
